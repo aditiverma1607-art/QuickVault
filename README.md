@@ -32,4 +32,4 @@ QuickVault/
 ---
 
 Conclusions 
-Get started with Quick Vault today and take control of your team's workflows with absolute simplicity
+Get started with Quick Vault today and take control of your team's workflows with absolute simplicity.
