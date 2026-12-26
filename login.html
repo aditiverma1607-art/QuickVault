@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - QuickVault</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at top right, #0d2140, #080d1a 55%, #11132e 100%);
+            color: #ffffff;
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 340px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+
+        /* Glowing Lock Icon */
+        .lock-icon {
+            width: 68px;
+            height: 68px;
+            margin-bottom: 14px;
+            filter: drop-shadow(0 0 18px rgba(34, 211, 238, 0.7));
+        }
+
+        form {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* Rounded Translucent Inputs */
+        input {
+            width: 100%;
+            padding: 13px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            background: rgba(30, 41, 59, 0.55);
+            color: #f1f5f9;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input::placeholder {
+            color: #94a3b8;
+        }
+
+        input:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+        }
+
+        /* Shared Button Style */
+        button {
+            width: 100%;
+            padding: 13px;
+            border-radius: 999px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.1s, opacity 0.2s;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        /* 1. Save Button (Glowing Blue/Cyan Gradient) */
+        .btn-save {
+            border: none;
+            background: linear-gradient(90deg, #2563eb, #22d3ee);
+            color: #ffffff;
+            box-shadow: 0 0 20px rgba(34, 211, 238, 0.45);
+            margin-top: 6px;
+        }
+
+        .btn-save:hover {
+            opacity: 0.92;
+        }
+
+        /* 2. Strength Check Button (Cyan Outline) */
+        .btn-strength {
+            border: 1px solid rgba(34, 211, 238, 0.65);
+            background: rgba(15, 23, 42, 0.55);
+            color: #67e8f9;
+        }
+
+        .btn-strength:hover {
+            background: rgba(34, 211, 238, 0.12);
+        }
+
+        /* 3. Close Button (Muted Dark Pill) */
+        .btn-close {
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            background: rgba(30, 41, 59, 0.45);
+            color: #cbd5e1;
+        }
+
+        .btn-close:hover {
+            background: rgba(51, 65, 85, 0.65);
+        }
+
+        .status-msg {
+            font-size: 0.85rem;
+            text-align: center;
+            min-height: 20px;
+            color: #67e8f9;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <!-- Glowing Lock SVG -->
+        <svg class="lock-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="lockGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#67e8f9"/>
+                    <stop offset="100%" stop-color="#3b82f6"/>
+                </linearGradient>
+            </defs>
+            <path d="M20 26V18C20 11.3726 25.3726 6 32 6C38.6274 6 44 11.3726 44 18V26" stroke="url(#lockGrad)" stroke-width="6" stroke-linecap="round"/>
+            <rect x="12" y="24" width="40" height="32" rx="8" fill="url(#lockGrad)"/>
+            <circle cx="32" cy="37" r="4" fill="#080d1a"/>
+            <rect x="30" y="39" width="4" height="8" rx="2" fill="#080d1a"/>
+        </svg>
+
+        <form method="POST">
+            <input type="email" id="email" name="email" placeholder="Email" required>
+            <input type="text" id="name" name="name" placeholder="Name" required>
+            <input type="password" id="password" name="password" placeholder="Password" required>
+
+            <button type="submit" class="btn-save">Save</button>
+            <button type="button" class="btn-strength" onclick="checkStrength()">Strength check of password</button>
+            <button type="button" class="btn-close" onclick="window.location.href='/'">Close</button>
+        </form>
+
+        <p id="status" class="status-msg">{% if result %}{{ result }}{% endif %}</p>
+    </div>
+
+    <script>
+        function checkStrength() {
+            const pwd = document.getElementById("password").value;
+            const status = document.getElementById("status");
+
+            if (!pwd) {
+                status.style.color = "#f87171";
+                status.textContent = "Please enter a password first.";
+                return;
+            }
+
+            let score = 0;
+            if (pwd.length >= 8) score++;
+            if (/[A-Z]/.test(pwd)) score++;
+            if (/[0-9]/.test(pwd)) score++;
+            if (/[^A-Za-z0-9]/.test(pwd)) score++;
+
+            if (score <= 1) {
+                status.style.color = "#f87171";
+                status.textContent = "Password strength: Weak";
+            } else if (score <= 3) {
+                status.style.color = "#facc15";
+                status.textContent = "Password strength: Medium";
+            } else {
+                status.style.color = "#4ade80";
+                status.textContent = "Password strength: Strong";
+            }
+        }
+    </script>
+</body>
+</html>

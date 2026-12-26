@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>QuickVault</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 500px; margin: 40px auto; padding: 20px; }
+        input, select, textarea, button { width: 100%; padding: 8px; margin: 8px 0; box-sizing: border-box; }
+        button { background: #4f46e5; color: white; border: none; cursor: pointer; }
+        button:hover { background: #4338ca; }
+    </style>
+</head>
+<body>
+    <h2>QuickVault</h2>
+
+    <form method="POST">
+        <label>Title:</label>
+        <label>
+            <input type="text" name="title" placeholder="e.g., GitHub" required>
+        </label>
+
+        <label>Category:</label>
+        <label>
+            <select name="category">
+                <option value="Login">Login</option>
+                <option value="Note">Note</option>
+                <option value="Key">API Key</option>
+            </select>
+        </label>
+
+        <label>Content:</label>
+        <label>
+            <textarea name="content" rows="4" placeholder="Enter password or note..." required></textarea>
+        </label>
+
+        <button type="submit">Save</button>
+    </form>
+</body>
+</html>
