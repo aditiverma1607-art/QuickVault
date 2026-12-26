@@ -25,12 +25,11 @@ QuickVault/
 ├── main.py               # Main Flask app & routes
 ├── static/
 │   └── image.png         # Static assets & images
-└── templates/
-
----
-Conclusions 
-Get started with Quick Vault today and take control of your team's workflows with absolute simplicity
-
-    ├── base.html         # Base layout template
+└── templates/── base.html         # Base layout template
     ├── index.html        # Main dashboard page
     └── login.html        # Login page
+
+---
+
+Conclusions 
+Get started with Quick Vault today and take control of your team's workflows with absolute simplicity
